@@ -26,7 +26,7 @@ Verify a DER-encoded signature
 Generate a recoverable signature in 65-byte { R | S | index } format
 
     canonical = { canonical: true }
-    array = elliptic.utils.toArray(msg, 'hex') // MUST CONVERT HASHED MESSAGE TO BYTE ARRAY FORM
+    array = elliptic.utils.toArray(msg, 'hex') // HASHED MSG MUST BE BYTE ARRAY
     sig_obj = ec.sign(array, pri, 'hex', canonical)
     r = sig_obj.r.toString('hex', 32) // MUST SPECIFY 32 BYTES TO KEEP LEADING ZEROS
     s = sig_obj.s.toString('hex', 32)
@@ -38,5 +38,5 @@ Recover the compressed public key from a 65-byte recoverable signature
     compressed = true
     sig_obj = { r: sig.slice(0, 64), s: sig.slice(64, 128) }
     recoveryParam = parseInt(sig.slice(128, 130), 16)
-    array = elliptic.utils.toArray(msg, 'hex') // MUST CONVERT HASHED MESSAGE TO BYTE ARRAY FORM
+    array = elliptic.utils.toArray(msg, 'hex') // HASHED MSG MUST BE BYTE ARRAY
     pub = ec.recoverPubKey(array, sig_obj, recoveryParam, 'hex').encode('hex', compressed)
